@@ -1,0 +1,1127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NPS Calculator — From 2006 (6th CPC onwards) Joinees</title>
+<style>
+  :root{
+    --ink:#1c2321;
+    --paper:#f7f5f0;
+    --grid:#d8d3c4;
+    --accent:#8a5a34;
+    --accent2:#3d6b5c;
+    --card:#ffffff;
+    --muted:#6b6459;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0/100% 28px,
+      var(--paper);
+    color:var(--ink);
+    font-family: "Georgia", "Iowan Old Style", serif;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:60px;
+  }
+  header{
+    padding:22px 18px 14px;
+    border-bottom:2px solid var(--ink);
+    background:var(--paper);
+  }
+  header .eyebrow{
+    font-family:'Courier New', monospace;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--accent);
+  }
+  header h1{
+    margin:4px 0 6px;
+    font-size:22px;
+    line-height:1.25;
+  }
+  header p{
+    margin:0;
+    font-size:13px;
+    color:var(--muted);
+    font-family: -apple-system, system-ui, sans-serif;
+    line-height:1.5;
+  }
+  main{
+    max-width:520px;
+    margin:0 auto;
+    padding:16px;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--grid);
+    border-radius:2px;
+    padding:16px;
+    margin-bottom:14px;
+    box-shadow:0 1px 0 rgba(0,0,0,.03);
+  }
+  .card h2{
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    margin:0 0 12px;
+    color:var(--accent);
+    font-family:'Courier New', monospace;
+    border-bottom:1px solid var(--grid);
+    padding-bottom:8px;
+  }
+  label{
+    display:block;
+    font-family:-apple-system, system-ui, sans-serif;
+    font-size:12.5px;
+    color:var(--ink);
+    margin:12px 0 5px;
+    font-weight:600;
+  }
+  label .hint{
+    display:block;
+    font-weight:400;
+    color:var(--muted);
+    font-size:11.5px;
+    margin-top:2px;
+  }
+  input[type=number], select{
+    width:100%;
+    padding:10px 10px;
+    font-size:16px;
+    border:1px solid #b9b2a2;
+    border-radius:2px;
+    background:#fffef9;
+    font-family:'Courier New', monospace;
+    color:var(--ink);
+  }
+  input:focus, select:focus{
+    outline:2px solid var(--accent2);
+    outline-offset:1px;
+  }
+  .row2{display:flex; gap:10px;}
+  .row2 > div{flex:1;}
+  .promo-list{
+    border-top:1px dashed var(--grid);
+    margin-top:10px;
+    padding-top:4px;
+  }
+  .promo-item label{margin-top:10px;}
+  button{
+    width:100%;
+    padding:14px;
+    font-size:14px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    font-family:'Courier New', monospace;
+    background:var(--ink);
+    color:var(--paper);
+    border:none;
+    border-radius:2px;
+    margin-top:6px;
+    cursor:pointer;
+  }
+  button:active{transform:translateY(1px);}
+  .note{
+    font-family:-apple-system, system-ui, sans-serif;
+    font-size:11.5px;
+    color:var(--muted);
+    line-height:1.5;
+    margin-top:10px;
+  }
+  #error{
+    color:#a3312a;
+    font-family:-apple-system, system-ui, sans-serif;
+    font-size:12.5px;
+    margin-top:8px;
+    display:none;
+  }
+  .summary-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .stat{
+    border:1px solid var(--grid);
+    padding:10px;
+    background:#fbfaf6;
+  }
+  .stat .k{
+    font-family:'Courier New', monospace;
+    font-size:10px;
+    text-transform:uppercase;
+    color:var(--muted);
+    letter-spacing:.06em;
+  }
+  .stat .v{
+    font-family:'Courier New', monospace;
+    font-size:16px;
+    font-weight:700;
+    margin-top:3px;
+    color:var(--accent2);
+  }
+  .table-wrap{
+    overflow-x:auto;
+    border:1px solid var(--grid);
+  }
+  table{
+    border-collapse:collapse;
+    width:100%;
+    font-family:'Courier New', monospace;
+    font-size:11.5px;
+    white-space:nowrap;
+  }
+  th, td{
+    padding:6px 8px;
+    text-align:right;
+    border-bottom:1px solid var(--grid);
+  }
+  th:first-child, td:first-child{text-align:left;}
+  th{
+    background:var(--ink);
+    color:var(--paper);
+    position:sticky;
+    top:0;
+  }
+  tr:nth-child(even){background:#f2efe6;}
+  tr.promo-row{background:#eadfce;}
+  tr.fitment-row{background:#dfe6de;}
+  tr.promo-row.fitment-row{background:#e2dccb;}
+  tr.switch-row{background:#d9dfe8;}
+  .marker{color:var(--accent); font-weight:700;}
+  .toggle-row{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:4px 0 2px;
+  }
+  .toggle-row input[type=checkbox]{
+    width:18px; height:18px;
+  }
+  .toggle-row label{margin:0; font-weight:600;}
+  #fitmentList{display:none;}
+  #results{display:none;}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow">Basic · DA · Level·Cell · NPS</div>
+  <h1>NPS Calculator — From 2006 (6th CPC onwards) Joinees</h1>
+  <p>Walk your service year‑by‑year through the pay matrix, apply DA and promotions, and project cumulative NPS contribution at retirement.</p>
+</header>
+
+<main>
+
+  <div class="card">
+    <h2>01 — Entry point</h2>
+
+    <label>Joining — year and month
+      <span class="hint">When you were fixed at your starting cell</span>
+    </label>
+    <div class="row2">
+      <div><input type="number" id="joinYear" value="2015" min="1990" max="2075"></div>
+      <div><select id="joinMonth"></select></div>
+    </div>
+
+    <label>Cadre / pay matrix</label>
+    <select id="cadreSel">
+      <option value="civil">Central Govt (civil, Levels 1–18)</option>
+      <option value="ugc">UGC / AICTE academic (AL10–AL15)</option>
+    </select>
+
+    <div id="entry7" class="row2">
+      <div>
+        <label>Level on joining</label>
+        <select id="joinLevel"></select>
+      </div>
+      <div>
+        <label>Cell on joining
+          <span class="hint" id="cellHint"></span>
+        </label>
+        <input type="number" id="joinCell" value="1" min="1" max="40">
+      </div>
+    </div>
+
+    <div id="entry6" style="display:none;">
+      <div class="row2">
+        <div>
+          <label>Grade Pay on joining (6th CPC)</label>
+          <select id="joinGP"></select>
+        </div>
+        <div>
+          <label>Pay in Pay Band (₹)
+            <span class="hint" id="gpHint"></span>
+          </label>
+          <input type="number" id="joinBP" value="5200" min="1000" step="10">
+        </div>
+      </div>
+      <p class="note">Joining before 2016 uses the 6th CPC structure (Pay Band + Grade Pay/AGP, 3% increment on BP+GP rounded up to ₹10). On 1 Jan 2016 you are migrated automatically: (BP+GP) × fitment (2.57, or 2.67 for the Level-13/AL13A group), fixed at the equal-or-next-higher cell of the corresponding level of your cadre.</p>
+    </div>
+
+    <label>Retirement — year and month
+      <span class="hint">Last month included in the projection</span>
+    </label>
+    <div class="row2">
+      <div><input type="number" id="retireYear" value="2045" min="1990" max="2080"></div>
+      <div><select id="retireMonth"></select></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>02 — DA</h2>
+    <label>DA projection step beyond records (pts/year)</label>
+    <input type="number" id="daStep" value="5" min="0" step="0.5">
+    <p class="note">Actual recorded DA is built in: 6th CPC biannual rates (0% Jan 2006 → 119% Jul 2015) and 7th CPC rates (0% Jan 2016 → 60% Jan 2026), applied in the correct Jan/Jul months, including the 2020–21 freeze. Beyond Jan 2026 — or after a fitment reset — DA is projected upward by this step every January.</p>
+  </div>
+
+  <div class="card">
+    <h2>03 — Promotions</h2>
+    <label>Number of promotions expected in career</label>
+    <input type="number" id="numPromo" value="0" min="0" max="15">
+    <div class="promo-list" id="promoList"></div>
+    <p class="note">Promotion takes effect in the month you pick: you move one column right (next level), to the first cell exceeding your current basic. Your next one-cell-down increment then falls on the first 1 Jan or 1 Jul at least 6 months after the promotion, and yearly on that date thereafter — until the next promotion re-anchors it. Promotion years are split into two rows in the results table.</p>
+  </div>
+
+  <div class="card">
+    <h2>04 — NPS growth</h2>
+    <label>Assumed annual return rate on corpus (%)</label>
+    <input type="number" id="returnRate" value="10" min="0" step="0.5">
+    <div class="toggle-row" style="margin-top:12px;">
+      <input type="checkbox" id="rateVarToggle">
+      <label for="rateVarToggle">Use year-wise variable rates instead</label>
+    </div>
+    <button type="button" id="histFillBtn" style="margin-top:10px; background:var(--accent2);">Prefill historic NPS returns (CG scheme)</button>
+    <div class="promo-list" id="rateList" style="display:none;"></div>
+    <p class="note">Contribution each month = 24% of (Basic + DA). The corpus compounds monthly: each month it grows by (annual rate ÷ 12)% before the month's contribution is added. With variable rates on, each calendar year uses its own annual rate, still applied as rate÷12 per month.</p>
+    <p class="note">The historic prefill uses calendar-year estimates for the NPS Central-Government scheme, derived from the SBI CG fund’s actual record (NAV ₹10 → ₹50.0 since May 2009, ≈9.9% CAGR) and its published trailing 1/3/5/7/10-year returns as on 15 Jun 2026: ≈12.0% for 2009–16, 9.6% for 2017–19, 10.5% for 2020–21, 6.0% for 2022–23, 9.9% for 2024–25, 2.4% for 2026, and 8% for pre-2009. Each band is an exact decomposition of overlapping return windows — compounded totals match the fund’s published figures, but year-to-year variation inside a band is smoothed. Edit any year; years after 2026 stay at your entered rate.</p>
+  </div>
+
+  <div class="card">
+    <h2>05 — Pay Commission fitment (optional)</h2>
+    <div class="toggle-row">
+      <input type="checkbox" id="fitmentToggle">
+      <label for="fitmentToggle">Apply a fitment revision every 10th year from 2006</label>
+    </div>
+    <p class="note">Cycle years are 2006, 2016, 2026, 2036 … Whichever fall inside your service span get a factor field below. That year: basic is multiplied by the factor you enter (on top of the normal cell movement for the year), and DA resets to 0. For pre-2016 joiners, the 2016 migration is handled automatically at the official 2.57 — no field is shown for it.</p>
+    <div class="promo-list" id="fitmentList"></div>
+  </div>
+
+  <div class="card">
+    <h2>07 — Job switches (optional)</h2>
+    <label>Number of times switched job</label>
+    <input type="number" id="numSwitch" value="0" min="0" max="10">
+    <div class="promo-list" id="switchList"></div>
+    <p class="note">A switch takes effect in the month you pick: pay is re-fixed at the level and cell you enter for the new job (Grade Pay + pay-in-band if the switch is before 2016). The increment anchor resets like a fresh appointment — next one-cell-down increment on the first 1 Jan / 1 Jul at least 6 months after the switch. Cadre (civil/UGC) stays as selected at the top. Switch years are split into separate rows.</p>
+  </div>
+
+  <div class="card">
+    <h2>06 — Retirement payout</h2>
+    <div class="row2">
+      <div>
+        <label>Annuity ROI on 40% corpus (%/yr)</label>
+        <input type="number" id="annuityRate" value="6" min="0" step="0.1">
+      </div>
+      <div>
+        <label>Assumed inflation (%/yr)</label>
+        <input type="number" id="inflRate" value="5" min="0" step="0.1">
+      </div>
+    </div>
+    <p class="note">At retirement, 60% of the corpus can be withdrawn tax-free as a lump sum; at least 40% must buy an annuity. Monthly pension here = 40% of corpus × annuity ROI ÷ 12 (interest-only, principal preserved — real annuity quotes differ). Today’s-value figures deflate by the inflation rate from the retirement year back to 2026.</p>
+  </div>
+
+  <button id="calcBtn">Calculate</button>
+  <div id="error"></div>
+
+  <div id="results">
+    <div class="card">
+      <h2>Summary at retirement</h2>
+      <div class="summary-grid">
+        <div class="stat"><div class="k">Service years</div><div class="v" id="sYears">–</div></div>
+        <div class="stat"><div class="k">Final level · cell</div><div class="v" id="sLevelCell">–</div></div>
+        <div class="stat"><div class="k">Final basic (₹/mo)</div><div class="v" id="sBasic">–</div></div>
+        <div class="stat"><div class="k">Final DA %</div><div class="v" id="sDA">–</div></div>
+        <div class="stat" style="grid-column:1 / -1;"><div class="k">NPS corpus at retirement</div><div class="v" id="sCorpus" style="font-size:20px;">–</div></div>
+        <div class="stat"><div class="k">60% lump sum (encashable)</div><div class="v" id="sLump">–</div></div>
+        <div class="stat"><div class="k">Monthly pension (40% × ROI/12)</div><div class="v" id="sPension">–</div></div>
+        <div class="stat"><div class="k">Lump sum in today’s (2026) ₹</div><div class="v" id="sLumpToday">–</div></div>
+        <div class="stat"><div class="k">Pension in today’s (2026) ₹</div><div class="v" id="sPensionToday">–</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>NPS vs UPS at retirement</h2>
+      <div class="summary-grid">
+        <div class="stat"><div class="k">NPS: 60% lump sum</div><div class="v" id="uNpsLump">–</div></div>
+        <div class="stat"><div class="k">NPS: monthly pension</div><div class="v" id="uNpsPen">–</div></div>
+        <div class="stat"><div class="k">UPS: lump sum</div><div class="v" id="uUpsLump">–</div></div>
+        <div class="stat"><div class="k">UPS: assured pension</div><div class="v" id="uUpsPen">–</div></div>
+        <div class="stat"><div class="k">UPS lump sum, today’s ₹</div><div class="v" id="uUpsLumpT">–</div></div>
+        <div class="stat"><div class="k">UPS pension, today’s ₹</div><div class="v" id="uUpsPenT">–</div></div>
+      </div>
+      <p class="note" id="upsNote"></p>
+      <p class="note">UPS figures per PFRDA rules: assured payout = 50% of the average basic pay of the last 12 months, scaled by qualifying service ÷ 25 years (capped at 100%, minimum ₹10,000/mo if service ≥ 10 years); lump sum = (last basic + DA) ÷ 10 per completed 6 months of service, paid in addition to gratuity (gratuity not shown for either scheme). UPS pension is DR-indexed after retirement, so unlike the NPS annuity its purchasing power is protected; the today’s-₹ figure shown is its starting real value, which UPS approximately maintains while a flat NPS annuity erodes. Comparison assumes no final withdrawal from the UPS corpus. Employee contribution is 10% of basic+DA in both schemes.</p>
+    </div>
+
+    <div class="card">
+      <h2>Year-by-year</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Year</th><th>Level</th><th>Cell</th><th>Basic</th><th>DA%</th><th>DA ₹</th><th>Rate%</th><th>NPS/yr</th><th>Corpus</th>
+            </tr>
+          </thead>
+          <tbody id="tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <p class="note"><span class="marker">▲</span> promotion year · <span class="marker">✦</span> fitment (Pay Commission) year · <span class="marker">⟲</span> job switch, shown in the table below once calculated.</p>
+  <p class="note">7th CPC matrix generated by the official rule (3% per cell, rounded to nearest ₹100); Levels 15–18 use compressed cell counts (8, 4, 1, 1) — cross‑check the gazette near a real promotion at Level 9+. 6th CPC era (2006–2015) uses Pay Band + Grade Pay with a 3% annual increment on (BP+GP) rounded up to ₹10; promotions there step to the next standard grade pay. Migration on 1 Jan 2016 = (BP+GP) × 2.57, fixed at the equal‑or‑next‑higher cell (official rule) of the level mapped from your grade pay. DA for 2006–Jan 2026 uses actual notified biannual rates including the 2020–21 freeze; later DA is your projection. All annual events fire in January here, whereas official increments fall in July — a deliberate simplification.</p>
+
+</main>
+
+<script>
+// ---- 7th CPC pay matrix (generated) ----
+const LEVELS = [
+  {key:'1',  start:18000,  cells:40},
+  {key:'2',  start:19900,  cells:40},
+  {key:'3',  start:21700,  cells:40},
+  {key:'4',  start:25500,  cells:40},
+  {key:'5',  start:29200,  cells:40},
+  {key:'6',  start:35400,  cells:40},
+  {key:'7',  start:44900,  cells:40},
+  {key:'8',  start:47600,  cells:40},
+  {key:'9',  start:53100,  cells:40},
+  {key:'10', start:56100,  cells:40},
+  {key:'11', start:67700,  cells:40},
+  {key:'12', start:78800,  cells:40},
+  {key:'13', start:118500, cells:40},
+  {key:'13A',start:131100, cells:40},
+  {key:'14', start:144200, cells:40},
+  {key:'15', start:182200, cells:8},
+  {key:'16', start:205400, cells:4},
+  {key:'17', start:225000, cells:1},
+  {key:'18', start:250000, cells:1},
+];
+
+function buildMatrix(){
+  return LEVELS.map(lvl=>{
+    const arr=[lvl.start];
+    for(let i=1;i<lvl.cells;i++){
+      const nxt = Math.round((arr[i-1]*1.03)/100)*100;
+      arr.push(nxt);
+    }
+    return {key:lvl.key, values:arr};
+  });
+}
+const MATRIX = buildMatrix();
+
+// ---- 6th CPC grade pay ladder: GP, band, entry pay-in-band, mapped 7CPC level index ----
+const GP_LADDER = [
+  {gp:1800, band:'PB-1', entryBP:5200,  lvl7:0},
+  {gp:1900, band:'PB-1', entryBP:5830,  lvl7:1},
+  {gp:2000, band:'PB-1', entryBP:6460,  lvl7:2},
+  {gp:2400, band:'PB-1', entryBP:7510,  lvl7:3},
+  {gp:2800, band:'PB-1', entryBP:8560,  lvl7:4},
+  {gp:4200, band:'PB-2', entryBP:9300,  lvl7:5},
+  {gp:4600, band:'PB-2', entryBP:12540, lvl7:6},
+  {gp:4800, band:'PB-2', entryBP:13350, lvl7:7},
+  {gp:5400, band:'PB-2', entryBP:14140, lvl7:8},
+  {gp:5400, band:'PB-3', entryBP:15600, lvl7:9},
+  {gp:6600, band:'PB-3', entryBP:18750, lvl7:10},
+  {gp:7600, band:'PB-3', entryBP:21900, lvl7:11},
+  {gp:8700, band:'PB-4', entryBP:37400, lvl7:12},
+  {gp:8900, band:'PB-4', entryBP:40200, lvl7:13},
+  {gp:10000,band:'PB-4', entryBP:43000, lvl7:14},
+];
+
+// ---- Recorded DA (%, effective Jan / Jul of each year) ----
+// 6th CPC: 2006–2015. 7th CPC: 2016–2026 (Jul 2026 not yet notified → carries Jan value).
+const DA_TABLE = {
+  2006:{jan:0,  jul:2},   2007:{jan:6,  jul:9},
+  2008:{jan:12, jul:16},  2009:{jan:22, jul:27},
+  2010:{jan:35, jul:45},  2011:{jan:51, jul:58},
+  2012:{jan:65, jul:72},  2013:{jan:80, jul:90},
+  2014:{jan:100,jul:107}, 2015:{jan:113,jul:119},
+  2016:{jan:0,  jul:2},   2017:{jan:4,  jul:5},
+  2018:{jan:7,  jul:9},   2019:{jan:12, jul:17},
+  2020:{jan:17, jul:17},  2021:{jan:17, jul:31},
+  2022:{jan:34, jul:38},  2023:{jan:42, jul:46},
+  2024:{jan:50, jul:53},  2025:{jan:55, jul:58},
+  2026:{jan:60, jul:60},
+};
+const DA_LAST_YEAR = 2026;
+const ceil10 = x => Math.ceil(x/10)*10;
+
+// ---- UGC/AICTE academic levels (7th CPC): start pay and official top of level ----
+function buildMatrixTo(start, top){
+  const a=[start];
+  while(true){
+    const nxt = Math.round((a[a.length-1]*1.03)/100)*100;
+    if(nxt > top) break;
+    a.push(nxt);
+  }
+  return a;
+}
+const MATRIX_UGC = [
+  {key:'AL10',  values: buildMatrixTo(57700, 182400)},
+  {key:'AL11',  values: buildMatrixTo(68900, 205500)},
+  {key:'AL12',  values: buildMatrixTo(79800, 211500)},
+  {key:'AL13A', values: buildMatrixTo(131400, 217100)},
+  {key:'AL14',  values: buildMatrixTo(144200, 218200)},
+  {key:'AL15',  values: buildMatrixTo(182200, 224100)},
+];
+// 6th CPC UGC AGP ladder -> mapped academic level index (defaults: band-minimum pay; edit your actual pay-in-band)
+const GP_LADDER_UGC = [
+  {gp:6000,  band:'PB-3', entryBP:15600, lvl7:0},
+  {gp:7000,  band:'PB-3', entryBP:15600, lvl7:1},
+  {gp:8000,  band:'PB-3', entryBP:15600, lvl7:2},
+  {gp:9000,  band:'PB-4', entryBP:37400, lvl7:3},
+  {gp:10000, band:'PB-4', entryBP:37400, lvl7:4},
+];
+// migration factor on 1-1-2016 depends on the target level (Cabinet revised index for Level 13 group)
+const migrationFactor = key => (key==='13' || key==='13A' || key==='AL13A') ? 2.67 : 2.57;
+
+const fmt = n => '₹' + Math.round(n).toLocaleString('en-IN');
+
+// ---- month selects ----
+const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+function fillMonthSelect(id, defIdx){
+  const sel = document.getElementById(id);
+  MONTHS.forEach((m,i)=>{
+    const o=document.createElement('option');
+    o.value=i+1; o.textContent=m;
+    sel.appendChild(o);
+  });
+  sel.value = defIdx;
+}
+fillMonthSelect('joinMonth', 7);
+fillMonthSelect('retireMonth', 12);
+
+// ---- variable NPS rate fields ----
+const rateVarToggle = document.getElementById('rateVarToggle');
+const rateList = document.getElementById('rateList');
+function renderRateFields(){
+  const on = rateVarToggle.checked;
+  rateList.style.display = on ? 'block' : 'none';
+  document.getElementById('returnRate').disabled = on;
+  rateList.innerHTML='';
+  if(!on) return;
+  const jy = parseInt(document.getElementById('joinYear').value,10);
+  const ry = parseInt(document.getElementById('retireYear').value,10);
+  if(!jy || !ry || ry<=jy){
+    const p=document.createElement('p');
+    p.className='note';
+    p.textContent='Set valid joining and retirement years first.';
+    rateList.appendChild(p);
+    return;
+  }
+  const base = parseFloat(document.getElementById('returnRate').value) || 10;
+  for(let y=jy; y<=ry; y++){
+    const div=document.createElement('div');
+    div.className='promo-item';
+    const label=document.createElement('label');
+    label.textContent='Annual rate for '+y+' (%)';
+    const input=document.createElement('input');
+    input.type='number';
+    input.className='yearRate';
+    input.step='0.1';
+    input.value=base;
+    input.dataset.year=y;
+    div.appendChild(label);
+    div.appendChild(input);
+    rateList.appendChild(div);
+  }
+}
+rateVarToggle.addEventListener('change', renderRateFields);
+document.getElementById('joinYear').addEventListener('input', ()=>{ if(rateVarToggle.checked) renderRateFields(); });
+document.getElementById('retireYear').addEventListener('input', ()=>{ if(rateVarToggle.checked) renderRateFields(); });
+
+// ---- Historic NPS CG-scheme calendar-year ROI (derived from SBI CG scheme NAV data, Jul 2026) ----
+function historicROI(y){
+  if(y < 2009) return 8;       // pre-NPS-investment era proxy (GPF-like rate)
+  if(y <= 2016) return 12.0;   // May-2009..mid-2016 residual vs 10Y anchor
+  if(y <= 2019) return 9.6;    // from 10Y vs 7Y windows
+  if(y <= 2021) return 10.5;   // from 7Y vs 5Y windows (rate-cut years)
+  if(y <= 2023) return 6.0;    // from 5Y vs 3Y windows (rate-hike years)
+  if(y <= 2025) return 9.9;    // from 3Y vs 1Y windows
+  if(y === 2026) return 2.4;   // trailing 1Y
+  return null;                 // future -> keep user's rate
+}
+document.getElementById('histFillBtn').addEventListener('click', ()=>{
+  if(!rateVarToggle.checked){
+    rateVarToggle.checked = true;
+    renderRateFields();
+  }
+  document.querySelectorAll('.yearRate').forEach(inp=>{
+    const y = parseInt(inp.dataset.year,10);
+    const h = historicROI(y);
+    if(h !== null) inp.value = h;
+    else if(y < 2008) inp.value = 8;
+  });
+});
+
+// ---- cadre-aware level & grade-pay selects ----
+const cadreSel = document.getElementById('cadreSel');
+const joinLevelSel = document.getElementById('joinLevel');
+const joinGPSel = document.getElementById('joinGP');
+const activeMatrix = () => (cadreSel.value==='ugc') ? MATRIX_UGC : MATRIX;
+const activeLadder = () => (cadreSel.value==='ugc') ? GP_LADDER_UGC : GP_LADDER;
+
+function populateLevelSelect(){
+  joinLevelSel.innerHTML='';
+  activeMatrix().forEach((lvl, idx)=>{
+    const opt=document.createElement('option');
+    opt.value=idx;
+    opt.textContent='Level '+lvl.key+'  (₹'+lvl.values[0].toLocaleString('en-IN')+' start, '+lvl.values.length+' cells)';
+    joinLevelSel.appendChild(opt);
+  });
+}
+function updateCellHint(){
+  const idx = parseInt(joinLevelSel.value,10);
+  const max = activeMatrix()[idx].values.length;
+  document.getElementById('cellHint').textContent = 'Max cell for this level: '+max;
+  const cellInput = document.getElementById('joinCell');
+  cellInput.max = max;
+  if(parseInt(cellInput.value,10) > max) cellInput.value = max;
+}
+function populateGPSelect(){
+  joinGPSel.innerHTML='';
+  activeLadder().forEach((g, idx)=>{
+    const o=document.createElement('option');
+    o.value=idx;
+    o.textContent = g.band+' · '+(cadreSel.value==='ugc'?'AGP ':'GP ')+g.gp.toLocaleString('en-IN');
+    joinGPSel.appendChild(o);
+  });
+}
+function updateGPHint(){
+  const g = activeLadder()[parseInt(joinGPSel.value,10)];
+  document.getElementById('gpHint').textContent = 'Default = band minimum; enter your actual pay-in-band';
+  document.getElementById('joinBP').value = g.entryBP;
+}
+populateLevelSelect();
+joinLevelSel.addEventListener('change', updateCellHint);
+updateCellHint();
+populateGPSelect();
+joinGPSel.addEventListener('change', updateGPHint);
+updateGPHint();
+cadreSel.addEventListener('change', ()=>{
+  populateLevelSelect(); updateCellHint();
+  populateGPSelect(); updateGPHint();
+});
+
+function updateEntryMode(){
+  const jy = parseInt(document.getElementById('joinYear').value,10);
+  const pre2016 = jy && jy < 2016;
+  document.getElementById('entry6').style.display = pre2016 ? 'block' : 'none';
+  document.getElementById('entry7').style.display = pre2016 ? 'none' : 'flex';
+}
+document.getElementById('joinYear').addEventListener('input', updateEntryMode);
+updateEntryMode();
+
+// ---- dynamic promotion year fields ----
+const numPromoInput = document.getElementById('numPromo');
+const promoList = document.getElementById('promoList');
+function renderPromoFields(){
+  const n = Math.max(0, parseInt(numPromoInput.value,10) || 0);
+  promoList.innerHTML='';
+  for(let i=1;i<=n;i++){
+    const div=document.createElement('div');
+    div.className='promo-item';
+    const label=document.createElement('label');
+    label.textContent='Promotion '+i+' — year and month it takes effect';
+    const row=document.createElement('div');
+    row.className='row2';
+    const d1=document.createElement('div');
+    const input=document.createElement('input');
+    input.type='number';
+    input.className='promoYear';
+    input.min=1990; input.max=2080;
+    input.placeholder='Year';
+    d1.appendChild(input);
+    const d2=document.createElement('div');
+    const msel=document.createElement('select');
+    msel.className='promoMonth';
+    MONTHS.forEach((mm,mi)=>{
+      const o=document.createElement('option');
+      o.value=mi+1; o.textContent=mm;
+      msel.appendChild(o);
+    });
+    d2.appendChild(msel);
+    row.appendChild(d1); row.appendChild(d2);
+    div.appendChild(label);
+    div.appendChild(row);
+    promoList.appendChild(div);
+  }
+}
+numPromoInput.addEventListener('input', renderPromoFields);
+renderPromoFields();
+
+// ---- dynamic job-switch fields ----
+const numSwitchInput = document.getElementById('numSwitch');
+const switchList = document.getElementById('switchList');
+function renderSwitchFields(){
+  const n = Math.max(0, parseInt(numSwitchInput.value,10) || 0);
+  switchList.innerHTML='';
+  for(let i=1;i<=n;i++){
+    const div=document.createElement('div');
+    div.className='promo-item switch-item';
+    const label=document.createElement('label');
+    label.textContent='Switch '+i+' — year, month, and new pay position';
+    const row=document.createElement('div');
+    row.className='row2';
+    const d1=document.createElement('div');
+    const yin=document.createElement('input');
+    yin.type='number'; yin.className='swYear'; yin.min=1990; yin.max=2080; yin.placeholder='Year';
+    d1.appendChild(yin);
+    const d2=document.createElement('div');
+    const msel=document.createElement('select'); msel.className='swMonth';
+    MONTHS.forEach((mm,mi)=>{const o=document.createElement('option');o.value=mi+1;o.textContent=mm;msel.appendChild(o);});
+    d2.appendChild(msel);
+    row.appendChild(d1); row.appendChild(d2);
+    // 7CPC position
+    const row7=document.createElement('div'); row7.className='row2 sw7';
+    const d3=document.createElement('div');
+    const lsel=document.createElement('select'); lsel.className='swLevel';
+    activeMatrix().forEach((lvl,idx)=>{const o=document.createElement('option');o.value=idx;
+      o.textContent='Level '+lvl.key+' ('+lvl.values.length+' cells)';lsel.appendChild(o);});
+    d3.appendChild(lsel);
+    const d4=document.createElement('div');
+    const cin=document.createElement('input'); cin.type='number'; cin.className='swCell'; cin.min=1; cin.value=1; cin.placeholder='Cell';
+    d4.appendChild(cin);
+    row7.appendChild(d3); row7.appendChild(d4);
+    // 6CPC position
+    const row6=document.createElement('div'); row6.className='row2 sw6'; row6.style.display='none';
+    const d5=document.createElement('div');
+    const gsel=document.createElement('select'); gsel.className='swGP';
+    activeLadder().forEach((g,idx)=>{const o=document.createElement('option');o.value=idx;
+      o.textContent=g.band+' \u00b7 '+(cadreSel.value==='ugc'?'AGP ':'GP ')+g.gp;gsel.appendChild(o);});
+    d5.appendChild(gsel);
+    const d6=document.createElement('div');
+    const bin=document.createElement('input'); bin.type='number'; bin.className='swBP'; bin.step='10'; bin.placeholder='Pay in band';
+    d6.appendChild(bin);
+    row6.appendChild(d5); row6.appendChild(d6);
+    yin.addEventListener('input', ()=>{
+      const y=parseInt(yin.value,10);
+      const pre = y && y<2016;
+      row6.style.display = pre?'flex':'none';
+      row7.style.display = pre?'none':'flex';
+    });
+    div.appendChild(label); div.appendChild(row); div.appendChild(row7); div.appendChild(row6);
+    switchList.appendChild(div);
+  }
+}
+numSwitchInput.addEventListener('input', renderSwitchFields);
+cadreSel.addEventListener('change', renderSwitchFields);
+renderSwitchFields();
+
+// ---- dynamic fitment year fields ----
+function getFitmentYears(joinYear, retireYear){
+  const years=[];
+  if(!joinYear || !retireYear || retireYear<=joinYear) return years;
+  for(let y=2006; y<=retireYear; y+=10){
+    if(y>joinYear && y<=retireYear){
+      if(y===2016 && joinYear<2016) continue; // auto-migrated at 2.57
+      years.push(y);
+    }
+  }
+  return years;
+}
+const fitmentToggle = document.getElementById('fitmentToggle');
+const fitmentList = document.getElementById('fitmentList');
+function renderFitmentFields(){
+  const enabled = fitmentToggle.checked;
+  fitmentList.style.display = enabled ? 'block' : 'none';
+  fitmentList.innerHTML='';
+  if(!enabled) return;
+  const joinYear = parseInt(document.getElementById('joinYear').value,10);
+  const retireYear = parseInt(document.getElementById('retireYear').value,10);
+  const years = getFitmentYears(joinYear, retireYear);
+  if(years.length===0){
+    const p=document.createElement('p');
+    p.className='note';
+    p.textContent='No cycle year (2006 + multiples of 10) falls inside this service span.';
+    fitmentList.appendChild(p);
+    return;
+  }
+  years.forEach(y=>{
+    const div=document.createElement('div');
+    div.className='promo-item';
+    const label=document.createElement('label');
+    label.textContent='Fitment factor applied in '+y;
+    const input=document.createElement('input');
+    input.type='number';
+    input.className='fitmentFactor';
+    input.step='0.01';
+    input.min='1';
+    input.placeholder='e.g. 2.57';
+    input.dataset.year=y;
+    div.appendChild(label);
+    div.appendChild(input);
+    fitmentList.appendChild(div);
+  });
+}
+fitmentToggle.addEventListener('change', renderFitmentFields);
+document.getElementById('joinYear').addEventListener('input', renderFitmentFields);
+document.getElementById('retireYear').addEventListener('input', renderFitmentFields);
+renderFitmentFields();
+
+// ---- calculate ----
+document.getElementById('calcBtn').addEventListener('click', ()=>{
+  const errEl = document.getElementById('error');
+  errEl.style.display='none';
+
+  const joinYear = parseInt(document.getElementById('joinYear').value,10);
+  const retireYear = parseInt(document.getElementById('retireYear').value,10);
+  const levelIdx0 = parseInt(joinLevelSel.value,10);
+  let cellIdx0 = parseInt(document.getElementById('joinCell').value,10) - 1;
+  const daStep = parseFloat(document.getElementById('daStep').value) || 0;
+  const flatRate = parseFloat(document.getElementById('returnRate').value) || 0;
+  const joinMonth = parseInt(document.getElementById('joinMonth').value,10);
+  const retireMonth = parseInt(document.getElementById('retireMonth').value,10);
+
+  const promoYearInputs = Array.from(document.querySelectorAll('.promoYear'));
+  const promoMonthInputs = Array.from(document.querySelectorAll('.promoMonth'));
+  const promoDates = [];
+  for(let i=0;i<promoYearInputs.length;i++){
+    const y = parseInt(promoYearInputs[i].value,10);
+    const m = parseInt(promoMonthInputs[i].value,10);
+    if(isNaN(y)){
+      errEl.textContent = 'Enter a year for every promotion field.';
+      errEl.style.display='block';
+      return;
+    }
+    promoDates.push({y,m});
+  }
+
+  const switchItems = Array.from(document.querySelectorAll('.switch-item'));
+  const switches = new Map();   // absMonth -> position
+  for(const it of switchItems){
+    const y = parseInt(it.querySelector('.swYear').value,10);
+    const m = parseInt(it.querySelector('.swMonth').value,10);
+    if(isNaN(y)){
+      errEl.textContent = 'Enter a year for every job-switch field.';
+      errEl.style.display='block';
+      return;
+    }
+    const pos = {};
+    if(y < 2016){
+      pos.era='6cpc';
+      pos.gpIdx = parseInt(it.querySelector('.swGP').value,10);
+      const bp = parseFloat(it.querySelector('.swBP').value);
+      if(isNaN(bp) || bp<=0){
+        errEl.textContent = 'Enter pay-in-band for the '+y+' job switch.';
+        errEl.style.display='block';
+        return;
+      }
+      pos.bp = bp;
+    } else {
+      pos.era='7cpc';
+      pos.level = parseInt(it.querySelector('.swLevel').value,10);
+      pos.cell = (parseInt(it.querySelector('.swCell').value,10)||1) - 1;
+    }
+    switches.set(y*12+(m-1), pos);
+  }
+
+  const fitmentEnabled = fitmentToggle.checked;
+  const fitmentMap = new Map();
+  if(fitmentEnabled){
+    const fitmentInputs = Array.from(document.querySelectorAll('.fitmentFactor'));
+    for(const inp of fitmentInputs){
+      const y = parseInt(inp.dataset.year,10);
+      const f = parseFloat(inp.value);
+      if(isNaN(f) || f<=0){
+        errEl.textContent = 'Enter a fitment factor for '+y+', or turn off the Pay Commission toggle.';
+        errEl.style.display='block';
+        return;
+      }
+      fitmentMap.set(y, f);
+    }
+  }
+
+  // year-wise variable rates
+  const rateVarOn = rateVarToggle.checked;
+  const rateMap = new Map();
+  if(rateVarOn){
+    const rateInputs = Array.from(document.querySelectorAll('.yearRate'));
+    for(const inp of rateInputs){
+      const y = parseInt(inp.dataset.year,10);
+      const r = parseFloat(inp.value);
+      if(isNaN(r)){
+        errEl.textContent = 'Enter a rate for '+y+', or turn off variable rates.';
+        errEl.style.display='block';
+        return;
+      }
+      rateMap.set(y, r);
+    }
+  }
+  const rateFor = y => rateVarOn ? (rateMap.has(y) ? rateMap.get(y) : flatRate) : flatRate;
+
+  const abs = (y,m) => y*12 + (m-1);
+  const joinAbs = abs(joinYear, joinMonth);
+  const retireAbs = abs(retireYear, retireMonth);
+
+  if(!joinYear || !retireYear || retireAbs <= joinAbs){
+    errEl.textContent = 'Retirement must be after joining (check years and months).';
+    errEl.style.display='block';
+    return;
+  }
+  const badPromo = promoDates.find(p => abs(p.y,p.m) <= joinAbs || abs(p.y,p.m) > retireAbs);
+  if(badPromo){
+    errEl.textContent = 'Promotion '+MONTHS[badPromo.m-1]+' '+badPromo.y+' must be after joining and on/before retirement.';
+    errEl.style.display='block';
+    return;
+  }
+  for(const a of switches.keys()){
+    if(a <= abs(joinYear,joinMonth) || a > abs(retireYear,retireMonth)){
+      errEl.textContent = 'A job switch falls outside the service span.';
+      errEl.style.display='block';
+      return;
+    }
+  }
+  const promoAbsSet = new Set(promoDates.map(p=>abs(p.y,p.m)));
+  for(const a of switches.keys()){
+    if(promoAbsSet.has(a)){
+      errEl.textContent = 'A job switch and a promotion share the same month — use different months.';
+      errEl.style.display='block';
+      return;
+    }
+  }
+  if(promoAbsSet.size !== promoDates.length){
+    errEl.textContent = 'Two promotions share the same month - space them apart.';
+    errEl.style.display='block';
+    return;
+  }
+
+  const pre2016 = joinYear < 2016;
+  if(joinYear < 2006){
+    errEl.textContent = 'Joining before 2006 is not supported (tool covers 6th CPC onward).';
+    errEl.style.display='block';
+    return;
+  }
+
+  const MAT = activeMatrix();
+  const LADDER = activeLadder();
+
+  // --- state ---
+  let mode = pre2016 ? '6cpc' : '7cpc';
+  let gpIdx = pre2016 ? parseInt(joinGPSel.value,10) : -1;
+  let bandPay = pre2016 ? (parseFloat(document.getElementById('joinBP').value)||LADDER[gpIdx].entryBP) : 0;
+  let curLevel = pre2016 ? LADDER[gpIdx].lvl7 : levelIdx0;
+  let curCell = pre2016 ? 0 : Math.min(Math.max(cellIdx0,0), MAT[curLevel].values.length-1);
+  let corpus = 0;
+  let cumMultiplier = 1;
+  let totalMonths = 0;
+  let daMode = 'table';
+  let curDA = 0;
+  // next scheduled increment: first January after joining, then yearly on the anchor
+  let nextIncAbs = abs(joinYear+1, 1);
+
+  const currentBasic = () => (mode==='6cpc')
+      ? (bandPay + LADDER[gpIdx].gp)
+      : MAT[curLevel].values[curCell] * cumMultiplier;
+
+  if(DA_TABLE[joinYear]) curDA = (joinMonth<7) ? DA_TABLE[joinYear].jan : DA_TABLE[joinYear].jul;
+
+  const applyIncrement = () => {
+    if(mode==='6cpc') bandPay += ceil10(0.03*(bandPay + LADDER[gpIdx].gp));
+    else curCell = Math.min(curCell+1, MAT[curLevel].values.length-1);
+  };
+  const applyPromotion = () => {
+    if(mode==='6cpc'){
+      gpIdx = Math.min(gpIdx+1, LADDER.length-1);
+    } else {
+      const prevBasic = MAT[curLevel].values[curCell] * cumMultiplier;
+      curLevel = Math.min(curLevel+1, MAT.length-1);
+      const newValues = MAT[curLevel].values;
+      let nextIdx = newValues.findIndex(v => v*cumMultiplier > prevBasic);
+      if(nextIdx === -1) nextIdx = newValues.length-1;
+      curCell = nextIdx;
+    }
+  };
+  // first 1 Jan / 1 Jul at least 6 months after promotion at (y,m)
+  const reanchor = (y,m) => {
+    const earliest = abs(y,m) + 6;
+    for(let yy=y; ; yy++){
+      if(abs(yy,1) >= earliest) return abs(yy,1);
+      if(abs(yy,7) >= earliest) return abs(yy,7);
+    }
+  };
+
+  // --- segment accumulation (rows split at year boundaries and promotion months) ---
+  const rows=[];
+  const recentBasics=[];   // rolling last 12 monthly basics (for UPS avg)
+  let seg=null;
+  const snap = (a) => {
+    const basic = currentBasic();
+    rows.push({
+      m0:seg.m0, m1:(a%12)+1, year:seg.y0,
+      level:(mode==='6cpc') ? LADDER[gpIdx].band+'\u00b7GP'+LADDER[gpIdx].gp : MAT[curLevel].key,
+      cell:(mode==='6cpc') ? '\u2013' : curCell+1,
+      basic, da:curDA, daAmt:basic*curDA/100,
+      rate:rateFor(seg.y0), segNPS:seg.nps, corpus,
+      promoted:seg.promoted, fitmented:seg.fitmented, switched:seg.switched, months:seg.months
+    });
+  };
+  const startSeg = (y,m,flags) => { seg={y0:y, m0:m, months:0, nps:0,
+      promoted:!!(flags&&flags.p), fitmented:!!(flags&&flags.f), switched:!!(flags&&flags.s)}; };
+
+  startSeg(joinYear, joinMonth);
+
+  for(let a=joinAbs; a<=retireAbs; a++){
+    const year = Math.floor(a/12);
+    const m = (a%12)+1;
+
+    if(a>joinAbs){
+      let janFit = false;
+      if(m===1){
+        // year boundary: close previous segment
+        snap(a-1); startSeg(year,1);
+        // automatic 7CPC migration on 1 Jan 2016
+        if(mode==='6cpc' && year===2016){
+          curLevel = LADDER[gpIdx].lvl7;
+          const factor = migrationFactor(MAT[curLevel].key);
+          const target = (bandPay + LADDER[gpIdx].gp) * factor;
+          const vals = MAT[curLevel].values;
+          let idx = vals.findIndex(v => v >= target);
+          if(idx === -1) idx = vals.length-1;
+          curCell = idx;
+          mode = '7cpc';
+          seg.fitmented = true;
+          janFit = true;
+          if(nextIncAbs <= a) nextIncAbs = a + 12;   // fixation replaces this cycle's increment
+        }
+        // user fitment (2026+ cycles)
+        if(mode==='7cpc' && fitmentEnabled && fitmentMap.has(year)){
+          cumMultiplier *= fitmentMap.get(year);
+          curDA = 0;
+          daMode = 'proj';
+          seg.fitmented = true;
+          janFit = true;
+        }
+      }
+      // job switch this month?
+      if(switches.has(a)){
+        const pos = switches.get(a);
+        if(seg.months>0){ snap(a-1); startSeg(year,m,{s:true}); }
+        else seg.switched = true;
+        if(pos.era==='6cpc' && mode==='6cpc'){
+          gpIdx = pos.gpIdx;
+          bandPay = pos.bp;
+        } else {
+          curLevel = Math.min(pos.level, MAT.length-1);
+          curCell = Math.min(pos.cell, MAT[curLevel].values.length-1);
+        }
+        nextIncAbs = reanchor(year,m);
+      }
+      // promotion this month?
+      if(promoAbsSet.has(a)){
+        if(seg.months>0){ snap(a-1); startSeg(year,m,{p:true}); }
+        else seg.promoted = true;
+        applyPromotion();
+        nextIncAbs = reanchor(year,m);
+      } else if(a===nextIncAbs){
+        applyIncrement();
+        nextIncAbs += 12;
+      }
+      // DA updates
+      if(m===1){
+        if(daMode==='table'){
+          if(DA_TABLE[year]) curDA = DA_TABLE[year].jan;
+          else { daMode='proj'; curDA += daStep; }
+        } else if(!janFit){
+          curDA += daStep;
+        }
+      } else if(m===7 && daMode==='table' && DA_TABLE[year]){
+        curDA = DA_TABLE[year].jul;
+      }
+    }
+
+    const basicNow = currentBasic();
+    const contrib = 0.24 * (basicNow * (1 + curDA/100));
+    corpus = corpus*(1 + rateFor(year)/100/12) + contrib;
+    seg.nps += contrib;
+    seg.months++;
+    totalMonths++;
+    recentBasics.push(basicNow);
+    if(recentBasics.length > 12) recentBasics.shift();
+  }
+  snap(retireAbs);
+
+  // render table
+  const tbody = document.getElementById('tbody');
+  tbody.innerHTML='';
+  rows.forEach(r=>{
+    const tr=document.createElement('tr');
+    const cls=[];
+    if(r.promoted) cls.push('promo-row');
+    if(r.fitmented) cls.push('fitment-row');
+    if(r.switched) cls.push('switch-row');
+    if(cls.length) tr.className=cls.join(' ');
+    const marker = (r.promoted?' <span class="marker">\u25b2</span>':'') + (r.fitmented?' <span class="marker">\u2726</span>':'');
+    const swMark = r.switched?' <span class="marker">⟲</span>':'';
+    const range = (r.m0===1 && r.m1===12) ? '' : ` (${MONTHS[r.m0-1]}\u2013${MONTHS[r.m1-1]})`;
+    const segRate = r.rate * r.months/12;   // annual ROI apportioned to this segment by month-ratio
+    const rateCell = (r.months===12) ? r.rate.toFixed(1)+'%'
+                                     : segRate.toFixed(2)+'% <small>(of '+r.rate.toFixed(1)+')</small>';
+    tr.innerHTML = `<td>${r.year}${range}${marker}${swMark}</td><td>${r.level}</td><td>${r.cell}</td>
+      <td>${fmt(r.basic)}</td><td>${r.da.toFixed(1)}%</td><td>${fmt(r.daAmt)}</td>
+      <td>${rateCell}</td>
+      <td>${fmt(r.segNPS)}</td><td>${fmt(r.corpus)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  const last = rows[rows.length-1];
+  document.getElementById('sYears').textContent = (totalMonths/12).toFixed(1)+'y ('+totalMonths+'m)';
+  document.getElementById('sLevelCell').textContent = last.level+' \u00b7 '+last.cell;
+  document.getElementById('sBasic').textContent = fmt(last.basic);
+  document.getElementById('sDA').textContent = last.da.toFixed(1)+'%';
+  document.getElementById('sCorpus').textContent = fmt(last.corpus);
+
+  // retirement payout: 60% lump sum, 40% annuitised at annuity ROI (interest-only pension)
+  const annuityRate = parseFloat(document.getElementById('annuityRate').value) || 0;
+  const inflRate = parseFloat(document.getElementById('inflRate').value) || 0;
+  const lump = 0.60 * last.corpus;
+  const pension = 0.40 * last.corpus * annuityRate/100/12;
+  const yearsAhead = Math.max(0, retireYear - 2026);
+  const deflator = Math.pow(1 + inflRate/100, yearsAhead);
+  document.getElementById('sLump').textContent = fmt(lump);
+  document.getElementById('sPension').textContent = fmt(pension) + '/mo';
+  document.getElementById('sLumpToday').textContent = fmt(lump/deflator);
+  document.getElementById('sPensionToday').textContent = fmt(pension/deflator) + '/mo';
+
+  // --- UPS comparison ---
+  const avgBasic12 = recentBasics.reduce((s,b)=>s+b,0) / recentBasics.length;
+  const lastBasicDA = last.basic * (1 + last.da/100);
+  const halfYears = Math.floor(totalMonths/6);
+  const upsLump = (lastBasicDA/10) * halfYears;
+  const serviceFactor = Math.min(1, totalMonths/300);   // 25 years = 300 months
+  let upsPen = 0.5 * avgBasic12 * serviceFactor;
+  let upsNote = '';
+  if(totalMonths < 120){
+    upsNote = 'Qualifying service is under 10 years — no assured payout under UPS; lump sum shown only.';
+    upsPen = 0;
+  } else {
+    if(upsPen < 10000){ upsPen = 10000; upsNote = 'Assured payout raised to the ₹10,000/mo minimum (service ≥ 10 years).'; }
+    if(totalMonths < 300) upsNote += (upsNote?' ':'') + 'Service under 25 years — payout scaled to '+(serviceFactor*100).toFixed(0)+'% of the full 50%.';
+  }
+  document.getElementById('uNpsLump').textContent = fmt(lump);
+  document.getElementById('uNpsPen').textContent = fmt(pension) + '/mo';
+  document.getElementById('uUpsLump').textContent = fmt(upsLump);
+  document.getElementById('uUpsPen').textContent = upsPen ? fmt(upsPen)+'/mo' : '–';
+  document.getElementById('uUpsLumpT').textContent = fmt(upsLump/deflator);
+  document.getElementById('uUpsPenT').textContent = upsPen ? fmt(upsPen/deflator)+'/mo' : '–';
+  document.getElementById('upsNote').textContent = upsNote;
+
+  document.getElementById('results').style.display='block';
+  document.getElementById('results').scrollIntoView({behavior:'smooth'});
+});
+</script>
+
+</body>
+</html>
